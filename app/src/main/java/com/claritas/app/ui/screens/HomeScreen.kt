@@ -2,7 +2,6 @@ package com.claritas.app.ui.screens
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,7 +47,6 @@ import com.claritas.app.ui.theme.Background
 import com.claritas.app.ui.theme.Elevated
 import com.claritas.app.ui.theme.PrimaryText
 import com.claritas.app.ui.theme.SecondaryText
-import com.claritas.app.ui.theme.Surface
 import com.claritas.app.ui.viewmodel.HomeViewModel
 import com.claritas.app.ui.viewmodel.TaskViewModel
 import java.text.SimpleDateFormat
@@ -77,7 +75,6 @@ fun HomeScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 16.dp)
         ) {
-            // Greeting
             Text(
                 text = "Hello,",
                 style = MaterialTheme.typography.bodyLarge,
@@ -89,9 +86,8 @@ fun HomeScreen(
                 color = PrimaryText
             )
 
-            Spacer(Modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
-            // Large time
             Text(
                 text = timeFormat.format(now),
                 style = MaterialTheme.typography.displayLarge.copy(
@@ -109,7 +105,6 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(28.dp))
 
-            // Daily progress card
             Surface(
                 color = Elevated,
                 shape = RoundedCornerShape(12.dp),
@@ -119,7 +114,6 @@ fun HomeScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // Circular progress
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.size(52.dp)) {
                         Canvas(modifier = Modifier.size(52.dp)) {
                             val stroke = 5.dp.toPx()
@@ -167,7 +161,6 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(28.dp))
 
-            // Today section
             Text(
                 text = "Today",
                 style = MaterialTheme.typography.titleLarge,
@@ -193,7 +186,6 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Next event
             if (events.isNotEmpty()) {
                 val event = events.first()
                 Surface(
@@ -232,7 +224,6 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(80.dp))
         }
 
-        // FAB
         FloatingActionButton(
             onClick = onNavigateToTasks,
             containerColor = Accent,
