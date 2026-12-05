@@ -1,6 +1,11 @@
 package com.claritas.app.ui.navigation
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.Home
@@ -11,10 +16,12 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,7 +47,12 @@ import com.claritas.app.ui.theme.PrimaryText
 import com.claritas.app.ui.theme.SecondaryText
 import com.claritas.app.ui.theme.Surface
 
-sealed class Screen(val route: String, val title: String, val selectedIcon: ImageVector, val unselectedIcon: ImageVector) {
+sealed class Screen(
+    val route: String,
+    val title: String,
+    val selectedIcon: ImageVector,
+    val unselectedIcon: ImageVector
+) {
     object Home : Screen("home", "Home", Icons.Filled.Home, Icons.Outlined.Home)
     object Focus : Screen("focus", "Focus", Icons.Filled.Timer, Icons.Outlined.Timer)
     object Tasks : Screen("tasks", "Tasks", Icons.Filled.CheckBox, Icons.Outlined.CheckBox)
@@ -77,7 +89,9 @@ fun ClaritasNavGraph(
                     bottomNavItems.forEach { screen ->
                         val selected = currentDestination?.hierarchy?.any {
                             it.route == screen.route ||
-                                    (screen.route == "more" && currentDestination.route in listOf("calendar", "notes", "settings", "more"))
+                                    (screen.route == "more" && currentDestination.route in listOf(
+                                        "calendar", "notes", "settings", "more"
+                                    ))
                         } == true
 
                         NavigationBarItem(
@@ -131,7 +145,6 @@ fun ClaritasNavGraph(
                 TasksScreen(viewModel = taskViewModel)
             }
             composable(Screen.More.route) {
-                // Simple More hub that routes to Calendar / Notes / Settings
                 MoreHub(
                     onCalendar = { navController.navigate("calendar") },
                     onNotes = { navController.navigate("notes") },
@@ -157,16 +170,15 @@ fun MoreHub(
     onNotes: () -> Unit,
     onSettings: () -> Unit
 ) {
-    androidx.compose.foundation.layout.Column(
-        modifier = Modifier
-            .padding(24.dp)
+    Column(
+        modifier = Modifier.padding(24.dp)
     ) {
         Text(
             text = "More",
-            style = androidx.compose.material3.MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.headlineMedium,
             color = PrimaryText
         )
-        androidx.compose.foundation.layout.Spacer(Modifier.padding(16.dp))
+        Spacer(modifier = Modifier.height(16.dp))
         MoreItem("Calendar", onCalendar)
         MoreItem("Notes", onNotes)
         MoreItem("Settings", onSettings)
@@ -175,10 +187,10 @@ fun MoreHub(
 
 @Composable
 private fun MoreItem(title: String, onClick: () -> Unit) {
-    androidx.compose.material3.Surface(
+    Surface(
         onClick = onClick,
         color = Surface,
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(10.dp),
         modifier = Modifier
             .padding(vertical = 6.dp)
             .fillMaxWidth()
@@ -187,11 +199,7 @@ private fun MoreItem(title: String, onClick: () -> Unit) {
             text = title,
             modifier = Modifier.padding(16.dp),
             color = PrimaryText,
-            style = androidx.compose.material3.MaterialTheme.typography.titleMedium
+            style = MaterialTheme.typography.titleMedium
         )
     }
 }
-
-private fun Modifier.fillMaxWidth() = this.then(
-    androidx.compose.foundation.layout.fillMaxWidth()
-)
