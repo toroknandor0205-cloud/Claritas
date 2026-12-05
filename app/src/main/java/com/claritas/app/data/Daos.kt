@@ -19,6 +19,9 @@ interface TaskDao {
     @Query("SELECT * FROM tasks WHERE isCompleted = 0 AND (dueDate IS NULL OR dueDate <= :endOfToday) ORDER BY createdAt DESC")
     fun getTodayTasks(endOfToday: Long): Flow<List<Task>>
 
+    @Query("SELECT COUNT(*) FROM tasks")
+    suspend fun getCount(): Int
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(task: Task): Long
 

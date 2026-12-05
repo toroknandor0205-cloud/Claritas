@@ -4,10 +4,6 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import androidx.sqlite.db.SupportSQLiteDatabase
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import java.util.Calendar
 
 @Database(
@@ -31,32 +27,19 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "claritas_db"
-                )
-                    .addCallback(SeedCallback())
-                    .build()
+                ).build()
                 INSTANCE = instance
                 instance
-            }
-        }
-
-        private class SeedCallback : Callback() {
-            override fun onCreate(db: SupportSQLiteDatabase) {
-                super.onCreate(db)
-                // Seeding is done after the database is fully built via a one-time insert in Repository or here via raw SQL if needed.
-                // For simplicity we seed from the Application / first access.
             }
         }
     }
 }
 
-/** Call once after database is ready to insert sample data if empty. */
+/** Insert sample data only when the database is empty. */
 suspend fun seedIfEmpty(db: AppDatabase) {
-    val taskDao = db.taskDao()
-    // Simple check: if no tasks, seed
-    // We use a direct insert without Flow for the check
-    val existing = taskDao // we will just insert samples; Room will handle duplicates by autoGenerate
+    if (db.taskDao().getCount() > 0) return
 
-    // Sample tasks matching the design
+    val taskDao = db.taskDao()
     taskDao.insert(Task(title = "Math homework", isCompleted = true))
     taskDao.insert(Task(title = "Read 20 pages", isCompleted = true))
     taskDao.insert(Task(title = "Plan next week", isCompleted = false))
