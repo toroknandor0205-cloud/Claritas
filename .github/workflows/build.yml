@@ -24,9 +24,11 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'tools platform-tools platforms;android-35 build-tools;35.0.0'
 
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew || true
+      - name: Accept Android licenses
+        run: yes | sdkmanager --licenses || true
 
       - name: Build Debug APK
         run: |
@@ -34,6 +36,7 @@ jobs:
             echo "Generating Gradle wrapper..."
             gradle wrapper --gradle-version 8.9
           fi
+          chmod +x ./gradlew
           ./gradlew assembleDebug --stacktrace --no-daemon
 
       - name: Upload APK
