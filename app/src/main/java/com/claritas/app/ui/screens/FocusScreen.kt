@@ -49,7 +49,6 @@ import com.claritas.app.ui.theme.Border
 import com.claritas.app.ui.theme.Elevated
 import com.claritas.app.ui.theme.PrimaryText
 import com.claritas.app.ui.theme.SecondaryText
-import com.claritas.app.ui.theme.Surface
 import com.claritas.app.ui.viewmodel.FocusViewModel
 import com.claritas.app.ui.viewmodel.TimerState
 
@@ -78,7 +77,6 @@ fun FocusScreen(viewModel: FocusViewModel) {
 
         Spacer(modifier = Modifier.height(40.dp))
 
-        // Circular timer
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(240.dp)) {
             Canvas(modifier = Modifier.size(240.dp)) {
                 val stroke = 10.dp.toPx()
@@ -121,7 +119,6 @@ fun FocusScreen(viewModel: FocusViewModel) {
 
         Spacer(modifier = Modifier.height(36.dp))
 
-        // Play / Pause button
         Button(
             onClick = {
                 when (state) {
@@ -150,7 +147,6 @@ fun FocusScreen(viewModel: FocusViewModel) {
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // Duration chips
         Row(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier.fillMaxWidth(),
@@ -169,6 +165,8 @@ fun FocusScreen(viewModel: FocusViewModel) {
                         labelColor = SecondaryText
                     ),
                     border = FilterChipDefaults.filterChipBorder(
+                        enabled = true,
+                        selected = selected,
                         borderColor = Border,
                         selectedBorderColor = Accent
                     )
@@ -178,7 +176,6 @@ fun FocusScreen(viewModel: FocusViewModel) {
 
         Spacer(modifier = Modifier.weight(1f))
 
-        // Sessions this week
         Surface(
             color = Elevated,
             shape = RoundedCornerShape(12.dp),

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
@@ -65,7 +64,7 @@ fun TasksScreen(viewModel: TaskViewModel) {
     var newTaskTitle by remember { mutableStateOf("") }
 
     val displayed = when (filter) {
-        TaskFilter.Today -> activeTasks // simplified; real "today" would filter by due
+        TaskFilter.Today -> activeTasks
         TaskFilter.Upcoming -> activeTasks
         TaskFilter.All -> allTasks
     }
@@ -84,7 +83,6 @@ fun TasksScreen(viewModel: TaskViewModel) {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Filter chips
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(TaskFilter.Today, TaskFilter.Upcoming, TaskFilter.All).forEach { f ->
                     val selected = filter == f
@@ -99,6 +97,8 @@ fun TasksScreen(viewModel: TaskViewModel) {
                             labelColor = SecondaryText
                         ),
                         border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = selected,
                             borderColor = Border,
                             selectedBorderColor = Accent
                         )

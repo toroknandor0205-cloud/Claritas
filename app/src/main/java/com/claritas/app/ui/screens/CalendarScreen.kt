@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -72,7 +73,6 @@ fun CalendarScreen() {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Month navigation
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -97,7 +97,6 @@ fun CalendarScreen() {
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Day headers
             Row(modifier = Modifier.fillMaxWidth()) {
                 dayNames.forEach { day ->
                     Text(
@@ -112,7 +111,6 @@ fun CalendarScreen() {
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Calendar grid
             val days = remember(currentMonth) { generateDays(currentMonth) }
             days.chunked(7).forEach { week ->
                 Row(modifier = Modifier.fillMaxWidth()) {
@@ -160,7 +158,6 @@ fun CalendarScreen() {
                             }
                         }
                     }
-                    // fill remaining if needed
                     repeat(7 - week.size) {
                         Spacer(modifier = Modifier.weight(1f))
                     }
@@ -169,7 +166,6 @@ fun CalendarScreen() {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Selected day label + sample event
             val dayLabel = SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(selectedDay.time)
             Text(
                 text = dayLabel,
@@ -212,7 +208,7 @@ fun CalendarScreen() {
         }
 
         FloatingActionButton(
-            onClick = { /* add event later */ },
+            onClick = { },
             containerColor = Accent,
             contentColor = Color.White,
             shape = CircleShape,
@@ -228,7 +224,7 @@ fun CalendarScreen() {
 private fun generateDays(month: Calendar): List<Calendar?> {
     val cal = month.clone() as Calendar
     cal.set(Calendar.DAY_OF_MONTH, 1)
-    val firstDayOfWeek = (cal.get(Calendar.DAY_OF_WEEK) + 5) % 7 // Mon=0
+    val firstDayOfWeek = (cal.get(Calendar.DAY_OF_WEEK) + 5) % 7
     val daysInMonth = cal.getActualMaximum(Calendar.DAY_OF_MONTH)
 
     val list = mutableListOf<Calendar?>()
