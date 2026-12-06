@@ -4,11 +4,11 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- 4-point star inspired by Claritas logo -->
+    <!-- Clean 4-point star / clarity mark for Claritas -->
     <path
         android:fillColor="#6688D8"
-        android:pathData="M54,20 L58,48 L86,54 L58,60 L54,88 L50,60 L22,54 L50,48 Z"/>
+        android:pathData="M54,18 L60,46 L88,54 L60,62 L54,90 L48,62 L20,54 L48,46 Z"/>
     <path
-        android:fillColor="#A0B4E8"
-        android:pathData="M54,32 L56,50 L74,54 L56,58 L54,76 L52,58 L34,54 L52,50 Z"/>
+        android:fillColor="#9BB0E8"
+        android:pathData="M54,30 L57,49 L76,54 L57,59 L54,78 L51,59 L32,54 L51,49 Z"/>
 </vector>
